@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAMACURI — Currículo Artístico</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <style>
+    :root {
+      --accent: #7c4d8a;
+      --accent-light: #f3edf7;
+      --accent-mid: #b48fc2;
+      --dark: #1a1a1a;
+      --muted: #6c757d;
+      --border: #e4dde9;
+      --card-bg: #ffffff;
+      --bg: #f8f6fa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--dark);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #2b1535 0%, #4a2260 60%, #6b3480 100%);
+      color: #fff;
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-photo {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.25);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero .artist-name {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--accent-mid);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .roles {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero .contact-item {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero .contact-item a {
+      color: var(--accent-mid);
+      text-decoration: none;
+    }
+
+    .hero .contact-item a:hover { text-decoration: underline; }
+
+    /* ── LAYOUT ── */
+    .main-content { padding: 2.5rem 0 3rem; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { position: sticky; top: 2rem; }
+
+    /* ── CARDS ── */
+    .cv-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem 1.75rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 6px rgba(100,60,120,0.05);
+    }
+
+    /* ── SECTION HEADINGS ── */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── TIMELINE (Experience / Presentations) ── */
+    .timeline-item { padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+    .timeline-item:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+
+    .timeline-year {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 1px 8px;
+      display: inline-block;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-title { font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.15rem; }
+    .timeline-sub { font-size: 0.8375rem; color: var(--muted); }
+
+    /* ── SKILL TAGS ── */
+    .skill-tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.785rem;
+      font-weight: 500;
+      border-radius: 20px;
+      padding: 3px 12px;
+      margin: 3px 3px 3px 0;
+      border: 1px solid #ddd0e7;
+    }
+
+    /* ── SKILL GROUPS ── */
+    .skill-group { margin-bottom: 1.1rem; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group-label {
+      font-size: 0.775rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    /* ── EDUCATION ITEMS ── */
+    .edu-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+    .edu-item:last-child { border-bottom: none; }
+    .edu-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0; margin-top: 0.45rem;
+    }
+
+    /* ── PRODUCTIONS ── */
+    .production-year-block { margin-bottom: 1.1rem; }
+    .production-year-block:last-child { margin-bottom: 0; }
+    .prod-year {
+      font-size: 0.78rem; font-weight: 700; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.35rem;
+    }
+    .prod-track {
+      display: inline-block;
+      font-size: 0.8375rem;
+      background: #f5f2f7;
+      border: 1px solid #e8ddf0;
+      border-radius: 4px;
+      padding: 2px 10px;
+      margin: 2px 2px;
+      color: var(--dark);
+    }
+
+    /* ── COLLAB BADGE ── */
+    .collab-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4a2260;
+      background: #ede4f5;
+      border-radius: 20px;
+      padding: 3px 12px;
+      margin: 3px 2px;
+      border: 1px solid #d5c0e5;
+    }
+
+    /* ── SOCIAL ACTION ── */
+    .social-item { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.6rem; font-size: 0.8875rem; }
+    .social-item:last-child { margin-bottom: 0; }
+    .social-bullet { color: var(--accent); font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    /* ── AWARD ITEM ── */
+    .award-item { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 0.8875rem; }
+    .award-item:last-child { border-bottom: none; }
+    .award-icon { color: var(--accent); font-size: 1rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+    /* ── CONTACT SIDEBAR ── */
+    .contact-line { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.75rem; font-size: 0.875rem; }
+    .contact-line:last-child { margin-bottom: 0; }
+    .contact-icon { color: var(--accent); font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    /* ── FOOTER ── */
+    footer { background: #2b1535; color: rgba(255,255,255,0.45); font-size: 0.8rem; padding: 1.25rem 0; text-align: center; }
+
+    @media (max-width: 767.98px) {
+      .hero { padding: 2.5rem 0 2rem; text-align: center; }
+      .hero-photo { width: 110px; height: 110px; }
+      .hero h1 { font-size: 1.85rem; }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HERO / HEADER
+══════════════════════════════════════════ -->
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+
+      <div class="col-12 col-md-auto text-center text-md-start">
+        <img
+          src="profile.jpg"
+          alt="Foto de perfil — DAMACURI"
+          class="hero-photo"
+        />
+      </div>
+
+      <div class="col-12 col-md">
+        <p class="artist-name mb-0">DAMANOBEAT</p>
+        <h1>DAMACURI</h1>
+        <p class="roles">Produtora Musical &nbsp;·&nbsp; Compositora &nbsp;·&nbsp; Beatmaker &nbsp;·&nbsp; DJ &nbsp;·&nbsp; Educadora</p>
+
+        <div class="d-flex flex-column flex-md-row gap-3">
+          <div>
+            <div class="contact-item">&#x1F4CD; São Paulo, SP</div>
+            <div class="contact-item">&#x1F4DE; (11) 92052-5239 &nbsp;|&nbsp; (45) 98844-4495</div>
+            <div class="contact-item">
+              &#x2709;&#xFE0F; <a href="mailto:producaodebeatsparamulheres@gmail.com">producaodebeatsparamulheres@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              &#x1F4F7; <a href="https://instagram.com/damanobeatoficial" target="_blank" rel="noopener">@damanobeatoficial</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════ -->
+<main class="main-content">
+  <div class="container">
+    <div class="row gx-4 gy-0">
+
+      <!-- ─────────────────────────────────────
+           LEFT / MAIN COLUMN
+      ───────────────────────────────────── -->
+      <div class="col-12 col-lg-8">
+
+        <!-- SOBRE -->
+        <section class="cv-card" aria-labelledby="sobre-heading">
+          <h2 class="section-label" id="sobre-heading">Sobre</h2>
+          <p>
+            Me chamo Damacuri, conhecida artisticamente como <strong>DAMANOBEAT</strong>. Sou produtora musical, compositora
+            e beatmaker da zona sul de São Paulo, dedicada à valorização da cultura hip-hop e afro-brasileira, com um
+            compromisso ativo na promoção da representatividade feminina na música.
+          </p>
+          <p>
+            Minha trajetória é marcada pelo encontro entre a espiritualidade e a produção musical. Com fortes influências
+            da cultura umbandista, minhas batidas carregam poesia, memória e mensagens que transcendem o som — criando
+            uma identidade única que transita entre rap, MPB, lo-fi, funk e experimentações.
+          </p>
+          <p>
+            Desde os 16 anos atuando na cena das batalhas de rima, construí minha caminhada ao lado de artistas
+            independentes e movimentos culturais nas periferias de São Paulo. Hoje, assino produções que expandem os
+            limites do rap nacional, equilibrando sensibilidade, resistência e inovação.
+          </p>
+          <p>
+            Sou fundadora do projeto <strong>Oficina de Beats para Mulheres</strong>, onde compartilho conhecimento e
+            experiência com outras mulheres, incentivando a ocupação criativa dos bastidores da música. Também atuo como
+            <strong>AMAEDESAMPLE</strong> à frente da <strong>Damacuri</strong>, espaço onde experimento e conecto
+            sonoridades ancestrais à estética contemporânea.
+          </p>
+          <p>
+            Minha arte é um reflexo da ascensão do sagrado feminino, incorporando aspectos espirituais em minhas
+            produções para promover uma conexão entre música, cura e transformação pessoal. Entre os números que estudei
+            nas Ciências Contábeis, os toques que aprendi nas terapias corporais e a estética que hoje formalizo na
+            graduação em Cosmetologia, sigo com a caneta no papel — transformando vivência em som, e sonho em movimento.
+          </p>
+        </section>
+
+        <!-- PRODUÇÕES MUSICAIS -->
+        <section class="cv-card" aria-labelledby="producoes-heading">
+          <h2 class="section-label" id="producoes-heading">Produções Musicais</h2>
+
+          <div class="production-year-block">
+            <div class="prod-year">2024</div>
+            <span class="prod-track">Encruzilhada</span>
+          </div>
+
+          <div class="production-year-block">
+            <div class="prod-year">2023</div>
+            <span class="prod-track">Banho de Mar</span>
+          </div>
+
+          <div class="production-year-block">
+            <div class="prod-year">2022</div>
+            <span class="prod-track">Big Bomba</span>
+            <span class="prod-track">Mulambo</span>
+            <span class="prod-track">Diverso Absoluto</span>
+            <span class="prod-track">Te Quiero</span>
+            <span class="prod-track">Equilíbrio</span>
+          </div>
+
+          <div class="production-year-block">
+            <div class="prod-year">2021</div>
+            <span class="prod-track">Prostitutas</span>
+            <span class="prod-track">Eparrei</span>
+            <span class="prod-track">Fio da Navalha</span>
+            <span class="prod-track">Dengo</span>
+            <span class="prod-track">Ei Mulher</span>
+            <span class="prod-track">Speak</span>
+          </div>
+
+          <div class="production-year-block">
+            <div class="prod-year">2020</div>
+            <span class="prod-track">Mãe Natureza</span>
+            <span class="prod-track">Estratégia</span>
+            <span class="prod-track">Partida!</span>
+            <span class="prod-track">Olha o Tempo</span>
+            <span class="prod-track">Dama no Beat</span>
+          </div>
+
+          <hr class="my-3" style="border-color: var(--border);" />
+
+          <div class="mb-2">
+            <span class="skill-group-label">Colaborações Notáveis</span><br />
+            <span class="collab-badge">Marthan</span>
+            <span class="collab-badge">Ros4Luz</span>
+            <span class="collab-badge">Paico</span>
+            <span class="collab-badge">DWLOC</span>
+            <span class="collab-badge">Dabliueme</span>
+          </div>
+
+          <div class="mt-3">
+            <span class="skill-group-label">Projetos Autorais de Destaque</span>
+            <div class="timeline-item mt-2">
+              <div class="timeline-title">ATABAQUECE</div>
+              <div class="timeline-sub">Colaboração com Dioxum Beats</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-title"><em>FINALMENTE, noite sem lua</em></div>
+              <div class="timeline-sub">Álbum que conta sua caminhada artística desde 2016, com participação de Cocão a Voz</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- APRESENTAÇÕES AO VIVO -->
+        <section class="cv-card" aria-labelledby="apresentacoes-heading">
+          <h2 class="section-label" id="apresentacoes-heading">Apresentações ao Vivo</h2>
+
+          <div class="timeline-item">
+            <span class="timeline-year">2024</span>
+            <div class="timeline-title">Feirinha Unila</div>
+            <div class="timeline-sub">Foz do Iguaçu</div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-year">2024</span>
+            <div class="timeline-title">Jornada Latino-Americana e Caribenha de Integração dos Povos</div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-year">2023</span>
+            <div class="timeline-title">Sarau na Praça</div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-year">2022</span>
+            <div class="timeline-title">Esta Noite se Improvisa</div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-year">2021</span>
+            <div class="timeline-title">Beat Brasilis</div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-year">2020</span>
+            <div class="timeline-title">Sons do Caus Estúdio</div>
+          </div>
+        </section>
+
+        <!-- PROJETOS CULTURAIS E SOCIAIS -->
+        <section class="cv-card" aria-labelledby="projetos-heading">
+          <h2 class="section-label" id="projetos-heading">Projetos Culturais e Sociais</h2>
+
+          <div class="timeline-item">
+            <span class="timeline-year">2024</span>
+            <div class="timeline-title">Oficina de Beats para Mulheres</div>
+            <div class="timeline-sub">Idealização e facilitação — edital selecionado em Foz do Iguaçu, atualmente aguardando novo fomento</div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-year">2020</span>
+            <div class="timeline-title">10º FLI — Festival Literário do Vale do Ribeira</div>
+            <div class="timeline-sub">Participação</div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-year">—</span>
+            <div class="timeline-title">Residência Artística em Foz do Iguaçu</div>
+            <div class="timeline-sub">Imersão nas sonoridades da tríplice fronteira</div>
+          </div>
+        </section>
+
+        <!-- ATUAÇÃO SOCIAL -->
+        <section class="cv-card" aria-labelledby="social-heading">
+          <h2 class="section-label" id="social-heading">Atuação Social</h2>
+
+          <div class="social-item">
+            <span class="social-bullet">&#9670;</span>
+            <span>Defesa da igualdade de gênero e empoderamento feminino através da música</span>
+          </div>
+          <div class="social-item">
+            <span class="social-bullet">&#9670;</span>
+            <span>Promoção da representatividade de mulheres negras na produção musical</span>
+          </div>
+          <div class="social-item">
+            <span class="social-bullet">&#9670;</span>
+            <span>Valorização da cultura periférica e dos coletivos independentes</span>
+          </div>
+          <div class="social-item">
+            <span class="social-bullet">&#9670;</span>
+            <span>Conexão entre espiritualidade de matriz africana e produção artística</span>
+          </div>
+        </section>
+
+      </div><!-- /col main -->
+
+
+      <!-- ─────────────────────────────────────
+           RIGHT / SIDEBAR COLUMN
+      ───────────────────────────────────── -->
+      <aside class="col-12 col-lg-4">
+        <div class="sidebar">
+
+          <!-- CONTATO -->
+          <section class="cv-card" aria-labelledby="contato-heading">
+            <h2 class="section-label" id="contato-heading">Contato</h2>
+
+            <div class="contact-line">
+              <span class="contact-icon">&#x1F4CD;</span>
+              <span>São Paulo, SP</span>
+            </div>
+            <div class="contact-line">
+              <span class="contact-icon">&#x1F4DE;</span>
+              <span>(11) 92052-5239<br />(45) 98844-4495</span>
+            </div>
+            <div class="contact-line">
+              <span class="contact-icon">&#x2709;&#xFE0F;</span>
+              <a href="mailto:producaodebeatsparamulheres@gmail.com" style="color: var(--accent); font-size: 0.82rem; word-break: break-all;">
+                producaodebeatsparamulheres@gmail.com
+              </a>
+            </div>
+            <div class="contact-line">
+              <span class="contact-icon">&#x1F4F7;</span>
+              <a href="https://instagram.com/damanobeatoficial" target="_blank" rel="noopener" style="color: var(--accent);">
+                @damanobeatoficial
+              </a>
+            </div>
+          </section>
+
+          <!-- FORMAÇÃO -->
+          <section class="cv-card" aria-labelledby="formacao-heading">
+            <h2 class="section-label" id="formacao-heading">Formação</h2>
+
+            <div class="edu-item">
+              <div class="edu-dot"></div>
+              <div>
+                <div class="fw-600" style="font-weight: 600; font-size: 0.9rem;">Estética e Cosmetologia</div>
+                <div class="timeline-sub">Graduanda (cursando)</div>
+              </div>
+            </div>
+
+            <div class="edu-item">
+              <div class="edu-dot"></div>
+              <div>
+                <div class="fw-600" style="font-weight: 600; font-size: 0.9rem;">Massoterapia</div>
+                <div class="timeline-sub">Formação em Terapias Corporais</div>
+              </div>
+            </div>
+
+            <div class="edu-item">
+              <div class="edu-dot"></div>
+              <div>
+                <div class="fw-600" style="font-weight: 600; font-size: 0.9rem;">Ciências Contábeis</div>
+                <div class="timeline-sub">7º semestre (interrompido)</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- COMPETÊNCIAS -->
+          <section class="cv-card" aria-labelledby="competencias-heading">
+            <h2 class="section-label" id="competencias-heading">Competências</h2>
+
+            <div class="skill-group">
+              <div class="skill-group-label">Produção Musical</div>
+              <span class="skill-tag">Hip-Hop</span>
+              <span class="skill-tag">Rap</span>
+              <span class="skill-tag">MPB</span>
+              <span class="skill-tag">Lo-fi</span>
+              <span class="skill-tag">Funk</span>
+              <span class="skill-tag">Experimental</span>
+              <span class="skill-tag">Sampleagem de Vinil</span>
+              <span class="skill-tag">Beats Autorais</span>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-label">Composição</div>
+              <span class="skill-tag">Letra Poética</span>
+              <span class="skill-tag">Temas Sociais</span>
+              <span class="skill-tag">Sagrado Feminino</span>
+              <span class="skill-tag">Cultura Afro-Brasileira</span>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-label">Performance</div>
+              <span class="skill-tag">DJ Set</span>
+              <span class="skill-tag">Acervo de Vinis</span>
+              <span class="skill-tag">Batalhas de Rima</span>
+              <span class="skill-tag">Presença de Palco</span>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-label">Educação</div>
+              <span class="skill-tag">Facilitação de Oficinas</span>
+              <span class="skill-tag">Mentoria</span>
+              <span class="skill-tag">Metodologia Acessível</span>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-label">Gestão de Projetos</div>
+              <span class="skill-tag">Colaborações Multidisciplinares</span>
+              <span class="skill-tag">Curadoria Musical</span>
+              <span class="skill-tag">Projetos Culturais</span>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-label">Pesquisa Sonora</div>
+              <span class="skill-tag">Sonoridades Regionais</span>
+              <span class="skill-tag">Tríplice Fronteira</span>
+              <span class="skill-tag">Ritmos Ancestrais</span>
+            </div>
+          </section>
+
+          <!-- PRÊMIOS E RECONHECIMENTOS -->
+          <section class="cv-card" aria-labelledby="premios-heading">
+            <h2 class="section-label" id="premios-heading">Prêmios e Reconhecimentos</h2>
+
+            <div class="award-item">
+              <span class="award-icon">&#x2605;</span>
+              <span>
+                <strong>Oficina de Beats para Mulheres</strong> — Projeto selecionado para edital em Foz do Iguaçu (2024)
+              </span>
+            </div>
+
+            <div class="award-item">
+              <span class="award-icon">&#x2605;</span>
+              <span>
+                Reconhecimento na cena independente por produções inovadoras e representatividade feminina
+              </span>
+            </div>
+          </section>
+
+        </div><!-- /sidebar -->
+      </aside>
+
+    </div><!-- /row -->
+  </div><!-- /container -->
+</main>
+
+<footer>
+  <div class="container">
+    <span>DAMACURI &mdash; DAMANOBEAT &nbsp;·&nbsp; Produtora Musical &nbsp;·&nbsp; São Paulo, SP</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
